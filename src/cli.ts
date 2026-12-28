@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 // src/cli.ts
 //
-// Entry point: parse argv, capture, write the image.
+// `capturescreen` entry point: parse argv, capture, write the image.
 //
 // stdout carries only the result (path, JSON, or image bytes) so the command
 // composes in scripts; errors go to stderr.
 
-import { existsSync, readFileSync, statSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, extname, join, resolve } from "node:path";
+import { extname, join, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { capture } from "./capture.ts";
 import { DEFAULTS, LIMITS } from "./config.ts";
-import { AppError, toAppError } from "./lib/errors.ts";
+import { packageVersion, runCommand } from "./lib/command.ts";
+import { AppError } from "./lib/errors.ts";
 import { buildFilename } from "./lib/filename.ts";
+import { isDirectoryTarget, save } from "./lib/output.ts";
 import { parseCaptureOptions, validateFormat } from "./lib/validators.ts";
 import type { CaptureOptions, ImageFormat } from "./types.ts";
 
@@ -65,10 +65,6 @@ function parseCommandLine(argv: string[]) {
   }
 }
 
-function isDirectoryTarget(output: string): boolean {
-  return /[\\/]$/.test(output) || (existsSync(output) && statSync(output).isDirectory());
-}
-
 /** The format a file name promises, or undefined when it promises nothing. */
 function formatFromPath(output: string | undefined): ImageFormat | undefined {
   if (output === undefined || isDirectoryTarget(output)) return undefined;
@@ -82,17 +78,6 @@ function resolveOutputPath(output: string | undefined, opts: CaptureOptions): st
   return resolve(join(output ?? ".", name));
 }
 
-async function save(path: string, image: Buffer): Promise<void> {
-  try {
-    await mkdir(dirname(path), { recursive: true });
-    await writeFile(path, image);
-  } catch (err) {
-    throw new AppError("OUTPUT_FAILED", `Could not write ${path}: ${(err as Error).message}`, {
-      cause: err,
-    });
-  }
-}
-
 async function run(argv: string[]): Promise<void> {
   const { values, positionals } = parseCommandLine(argv);
 
@@ -101,8 +86,7 @@ async function run(argv: string[]): Promise<void> {
     return;
   }
   if (values.version) {
-    const pkg = readFileSync(new URL("../package.json", import.meta.url), "utf8");
-    console.log(JSON.parse(pkg).version);
+    console.log(packageVersion());
     return;
   }
   if (positionals.length > 1) {
@@ -153,17 +137,4 @@ async function run(argv: string[]): Promise<void> {
   }
 }
 
-const argv = process.argv.slice(2);
-try {
-  await run(argv);
-} catch (err) {
-  const { code, message, exitCode } = toAppError(err);
-  if (argv.includes("--json")) {
-    console.log(JSON.stringify({ ok: false, error: { code, message } }));
-  } else {
-    console.error(`error: ${message}`);
-    if (exitCode === 2) console.error("Run capturescreen --help for usage.");
-  }
-  // Not process.exit(): that can truncate output still queued on a pipe.
-  process.exitCode = exitCode;
-}
+await runCommand("capturescreen", run);

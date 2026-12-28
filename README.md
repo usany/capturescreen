@@ -1,11 +1,12 @@
 # capturescreen
 
-Capture a screenshot of any web page from the command line. Requires Node 22.18+.
+Two command-line tools: `capturescreen` takes a screenshot of any web page, and
+`convertscreen` turns Markdown files into one PDF. Requires Node 22.18+.
 
 ```sh
 npm install        # installs dependencies and builds dist/
 npm run setup      # downloads Chromium (once)
-npm link           # optional: puts `capturescreen` on your PATH
+npm link           # optional: puts both commands on your PATH
 ```
 
 ```sh
@@ -15,6 +16,13 @@ capturescreen localhost:3000 --full-page -o shots/
 capturescreen example.com -o - > shot.png
 ```
 
-Without `npm link`, use `node dist/cli.js <url>`. Run with `--help` for all options.
+```sh
+convertscreen notes.md                      # writes converted.pdf
+convertscreen intro.md usage.md -o book.pdf # in this order, each on a new page
+convertscreen "docs/*.md" -o - > docs.pdf
+```
 
-`npm test` builds the CLI and runs it against a local fixture server.
+Without `npm link`, use `node dist/cli.js <url>` and
+`node dist/convert-cli.js <file.md>...`. Run either with `--help` for all options.
+
+`npm test` builds both commands and runs them against local fixtures.

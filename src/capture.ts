@@ -2,9 +2,8 @@
 //
 // Launch chromium, take one screenshot, close chromium.
 
-import { createRequire } from "node:module";
-import { type Browser, chromium } from "playwright";
 import { SETTLE } from "./config.ts";
+import { launch } from "./lib/browser.ts";
 import { AppError, toAppError } from "./lib/errors.ts";
 import type { CaptureOptions } from "./types.ts";
 
@@ -29,23 +28,6 @@ function toCaptureError(err: unknown): AppError {
   const raw = err instanceof Error ? err.message : String(err);
   const friendly = NAVIGATION_MESSAGES.find(([pattern]) => pattern.test(raw))?.[1];
   return friendly ? new AppError("NAVIGATION_FAILED", friendly, { cause: err }) : toAppError(err);
-}
-
-async function launch(): Promise<Browser> {
-  try {
-    return await chromium.launch();
-  } catch (err) {
-    if (err instanceof Error && err.message.includes("Executable doesn't exist")) {
-      // The browser build must match the installed playwright version exactly.
-      const { version } = createRequire(import.meta.url)("playwright/package.json");
-      throw new AppError(
-        "BROWSER_UNAVAILABLE",
-        `Chromium is not installed. Run: npx playwright@${version} install chromium`,
-        { cause: err },
-      );
-    }
-    throw new AppError("BROWSER_UNAVAILABLE", "Chromium could not be started.", { cause: err });
-  }
 }
 
 export async function capture(opts: CaptureOptions): Promise<Buffer> {

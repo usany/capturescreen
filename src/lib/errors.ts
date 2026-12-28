@@ -1,7 +1,7 @@
 // src/lib/errors.ts
 //
-// Every deliberate failure is an `AppError`; `cli.ts` is the only place that
-// prints one and picks the exit code.
+// Every deliberate failure is an `AppError`; `command.ts` is the only place
+// that prints one and picks the exit code.
 
 export type ErrorCode =
   | "INVALID_USAGE"
@@ -11,6 +11,7 @@ export type ErrorCode =
   | "INVALID_FORMAT"
   | "INVALID_QUALITY"
   | "INVALID_TIMEOUT"
+  | "INVALID_FILE"
   | "NAVIGATION_FAILED"
   | "BROWSER_UNAVAILABLE"
   | "CAPTURE_TIMEOUT"
@@ -35,7 +36,7 @@ export class AppError extends Error {
     this.code = code;
   }
 
-  /** 1 = the capture failed, 2 = the command line was wrong. */
+  /** 1 = the capture or conversion failed, 2 = the command line was wrong. */
   get exitCode(): 1 | 2 {
     return RUNTIME_CODES.has(this.code) ? 1 : 2;
   }

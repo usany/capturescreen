@@ -2,6 +2,12 @@
 
 export type ImageFormat = "png" | "jpeg";
 
+export interface MarkdownFile {
+  /** Base name, e.g. `notes.md`. */
+  name: string;
+  content: string;
+}
+
 /** Options as typed by the user: untrusted until `validators.ts` has seen them. */
 export interface RawCaptureOptions {
   url?: unknown;
