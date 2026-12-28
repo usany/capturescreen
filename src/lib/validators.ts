@@ -36,7 +36,7 @@ export function normalizeUrl(raw: unknown): string {
   }
 
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
-    throw new AppError("INVALID_URL", "Only http and https URLs can be captured.");
+    throw new AppError("INVALID_URL", "Only http and https URLs are supported.");
   }
   return parsed.href;
 }
