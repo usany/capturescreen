@@ -1,0 +1,32 @@
+{
+  "name": "url-qr",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "start": "node dist/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "description": "Turn a URL into a QR code",
+  "dependencies": {
+    "qrcode": "^1.5.4"
+  },
+  "bin": {
+    "url-qr": "dist/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^7.1.2"
+  }
+}
