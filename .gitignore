@@ -28,11 +28,4 @@ __pycache__/
 dist/
 node_modules/
 
-# Playwright
-test-results/
-playwright-report/
 
-# Generated client artifacts (planner 9). Rebuilt by `deno task build`, which the
-# Playwright webServer command runs before every suite — so they never need committing.
-public/js/app.js
-public/styles/tailwind.css

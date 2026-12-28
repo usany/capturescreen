@@ -1,0 +1,32 @@
+{
+  "name": "capturescreen",
+  "version": "1.0.0",
+  "description": "Capture a screenshot of any web page from the command line",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "capturescreen": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "setup": "playwright install chromium",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc",
+    "prepare": "npm run build",
+    "start": "node src/cli.ts",
+    "pretest": "npm run typecheck && npm run build",
+    "test": "node --test \"tests/*.test.ts\""
+  },
+  "dependencies": {
+    "playwright": "1.62.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.1.2"
+  }
+}

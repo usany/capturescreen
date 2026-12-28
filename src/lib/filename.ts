@@ -1,13 +1,11 @@
 // src/lib/filename.ts
-// Author: server-side-writer
-// Created: 2026-07-26
 //
 // Download filenames. Two consumers: the generated default, and a caller
 // supplied `?filename=` override. Both go through `sanitizeFilename`, because
 // the value lands in a Content-Disposition header that a browser turns into a
 // path on disk — `my report/../v2.png` must never survive intact (B7).
 
-import type { ImageFormat } from "../types/api.ts";
+import type { ImageFormat } from "../types.ts";
 
 /** File extension for a format. `jpeg` writes `.jpg`, the conventional suffix. */
 export function extensionFor(format: ImageFormat): string {
