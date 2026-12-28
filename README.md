@@ -25,4 +25,12 @@ convertscreen "docs/*.md" -o - > docs.pdf
 Without `npm link`, use `node dist/cli.js <url>` and
 `node dist/convert-cli.js <file.md>...`. Run either with `--help` for all options.
 
+From a checkout, `npm start` runs either one: add `--convert` for `convertscreen`,
+and put options after `--`.
+
+```sh
+npm start -- example.com -W 1920 -o shot.jpg
+npm start -- --convert intro.md usage.md -o book.pdf
+```
+
 `npm test` builds both commands and runs them against local fixtures.
